@@ -23,6 +23,7 @@ from unittest import TestLoader, TestSuite
 test_packages: list[str] = [
     "tests.noauto_mlx.testn_convert_weights",
     "tests.noauto_mlx.testn_model_mlx",
+    "tests.noauto_mlx.testn_tokenizer_mlx",
 ]
 
 
