@@ -74,3 +74,33 @@ def test_mlx_conv1d_matches_torch_k9_d2() -> None:
     got = np.asarray(conv1d_same(mx.array(x), mx.array(w), mx.array(b), dilation=2))
 
     np.testing.assert_allclose(got, expected, rtol=1e-4, atol=1e-5)
+
+
+def test_full_forward_matches_attacut_pytorch() -> None:
+    """Run a real attacut-c forward and the MLX port on the same input. Outputs
+    must match to single-precision tolerance."""
+    import numpy as np
+    import torch
+
+    from attacut import Tokenizer
+
+    from pythainlp.benchmarks.mlx_attacut.convert_weights import convert, DEFAULT_OUT
+    from pythainlp.benchmarks.mlx_attacut.model_mlx import AttacutCMLX
+
+    if not DEFAULT_OUT.exists():
+        convert(model_name="attacut-c", out_path=DEFAULT_OUT)
+
+    tk = Tokenizer(model="attacut-c")
+    txt = "สวัสดีครับ ผมชื่อแมว เรารักภาษาไทย"
+
+    # make_feature returns (characters, (feature_tensor [1, T] int64, seq_lengths [1])).
+    # The model forward unpacks (x, seq_lengths) but only uses x.
+    _, (feat, seq_lengths) = tk.dataset.make_feature(txt)
+    with torch.no_grad():
+        ref_logits = tk.model((feat, seq_lengths)).cpu().numpy()   # [T]
+
+    mlx_model = AttacutCMLX.from_npz(DEFAULT_OUT)
+    x_np = feat.cpu().numpy().astype("int32")                       # [1, T]
+    got_logits = mlx_model.forward(x_np)                            # numpy [T]
+
+    np.testing.assert_allclose(got_logits, ref_logits, rtol=1e-3, atol=5e-4)
