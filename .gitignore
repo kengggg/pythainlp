@@ -1,3 +1,7 @@
+# Local build artifacts for the throwaway MLX-attacut PoC
+pythainlp/benchmarks/mlx_attacut/weights_attacut_c.npz
+pythainlp/benchmarks/mlx_attacut/RESULTS.md
+
 # Environments
 .env
 .venv
