@@ -22,6 +22,7 @@ from unittest import TestLoader, TestSuite
 # Names of module to be tested
 test_packages: list[str] = [
     "tests.noauto_mlx.testn_convert_weights",
+    "tests.noauto_mlx.testn_model_mlx",
 ]
 
 
