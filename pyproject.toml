@@ -122,6 +122,14 @@ ipa = ["epitran>=1.1"]
 
 ml = ["numpy>=1.22", "torch>=1.0.0"]
 
+mlx-bench = [
+    "mlx>=0.18.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "attacut>=1.0.6",
+    "numpy>=1.26.0",
+    "psutil>=5.9.0",
+    "torch>=1.13.1",
+]
+
 mt5 = ["sentencepiece>=0.1.91", "transformers>=4.22.1"]
 
 nlpo3 = ["nlpo3>=1.4.0"]
